@@ -6,6 +6,7 @@ EspHub projects and firmware examples for LILYGO T-Display series.
 
 | Board ID | Model | SoC | Flash | PSRAM |
 |---|---|---|---|---|
+| `lilygo/t-display` | LILYGO T-Display | `esp32` | 4 MB (Quad) | None |
 | `lilygo/t-display-s3` | LILYGO T-Display-S3 | `esp32s3` | 16 MB (Quad) | Octal |
 
 ## Projects (0)
@@ -29,6 +30,7 @@ Hold the listed button while powering on the board. Keep it pressed until the ap
 
 | Board | Button |
 |---|---|
+| `lilygo/t-display` | IO35 (right button) |
 | `lilygo/t-display-s3` | PIN_BUTTON_2 |
 
 For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.

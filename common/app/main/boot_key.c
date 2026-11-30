@@ -8,7 +8,8 @@ static bool boot_key_held(void)
     const gpio_config_t input = {
         .pin_bit_mask = 1ULL << BOOT_KEY_GPIO,
         .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_ENABLE,
+        // The classic ESP32 T-Display has an external pull-up on its input-only IO35.
+        .pull_up_en = BOOT_KEY_GPIO == 35 ? GPIO_PULLUP_DISABLE : GPIO_PULLUP_ENABLE,
     };
     if (gpio_config(&input) != ESP_OK) return false;
     esp_rom_delay_us(30);  // Let the input settle before sampling.
