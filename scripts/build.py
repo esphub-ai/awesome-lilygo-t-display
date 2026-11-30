@@ -33,6 +33,13 @@ CHIP_IDS = {
 }
 
 BOARDS = {
+    "lilygo/t-display": {
+        "boot_key_gpio": 35,
+        "soc": "esp32",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": None
+    },
     "lilygo/t-display-s3": {
         "boot_key_gpio": 14,
         "soc": "esp32s3",
