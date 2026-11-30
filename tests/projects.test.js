@@ -50,7 +50,7 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  const expectedSlugs = ["lvgl-music-demo"];
+  const expectedSlugs = ["edge-agent", "lvgl-music-demo"];
   assert.deepEqual(
     projects.map((p) => p.slug),
     expectedSlugs,
