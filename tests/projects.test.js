@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -50,7 +50,7 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  const expectedSlugs = ["lvgl-music-demo"];
+  const expectedSlugs = ["edge-agent", "lvgl-music-demo"];
   assert.deepEqual(
     projects.map((p) => p.slug),
     expectedSlugs,
@@ -305,6 +305,11 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
       const uploaded = staged.get(parsed.app.upload_id);
       assert.ok(uploaded);
       assert.equal(sha256(uploaded.bytes), parsed.app.sha256);
+      for (const part of parsed.partitions ?? []) {
+        const bytes = staged.get(part.upload_id)?.bytes;
+        assert.equal(bytes?.length, part.image_size);
+        assert.equal(sha256(bytes), part.sha256);
+      }
       res.statusCode = 201;
       res.end(
         JSON.stringify({
@@ -312,6 +317,8 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
           board_id: parsed.board_id,
           version: parsed.version,
           promoted: parsed.promote,
+          app_slot_size: parsed.app_slot_size,
+          partitions: parsed.partitions,
         }),
       );
       return;
@@ -400,6 +407,27 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
     assert.equal(release.status, 201);
     assert.equal(release.body.version, "0.1.0");
     assert.equal(release.body.promoted, true);
+
+    const descriptorPath = join(distDir, "build.json");
+    const descriptor = JSON.parse(await readFile(descriptorPath, "utf8"));
+    descriptor.app_slot_size = 8 * 1024 * 1024;
+    descriptor.partitions = [];
+    await mkdir(join(distDir, "partitions"));
+    for (const [label, fill, size] of [["system", 0xaa, 2662400], ["storage", 0xbb, 3145728]]) {
+      const file = `partitions/${label}.bin`;
+      const bytes = Buffer.alloc(1024, fill);
+      await writeFile(join(distDir, file), bytes);
+      descriptor.partitions.push({
+        label, type: 1, subtype: 0x81, size, file, image_size: bytes.length, sha256: sha256(bytes),
+      });
+    }
+    await writeFile(descriptorPath, JSON.stringify(descriptor));
+    const multipartRelease = await publishReleaseDir({
+      dir: distDir, apiUrl, apiKey: "ak_test_personal_key", promote: true,
+    });
+    assert.equal(multipartRelease.status, 201);
+    assert.equal(multipartRelease.body.app_slot_size, descriptor.app_slot_size);
+    assert.deepEqual(multipartRelease.body.partitions.map((part) => part.label), ["system", "storage"]);
 
     const tmpRepo = join(work, "repo");
     await mkdir(join(tmpRepo, "projects", "demo"), { recursive: true });

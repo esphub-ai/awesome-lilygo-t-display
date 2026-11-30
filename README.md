@@ -6,13 +6,15 @@ EspHub projects and firmware examples for LILYGO T-Display series.
 
 | Board ID | Model | SoC | Flash | PSRAM |
 |---|---|---|---|---|
+| [edge-agent](projects/edge-agent) | ESP-Claw Edge Agent | `lilygo/t-display-s3` | `9751e181-7bbe-4375-8503-5376f27a37de` |
 | `lilygo/t-display` | LILYGO T-Display | `esp32` | 4 MB (Quad) | None |
 | `lilygo/t-display-s3` | LILYGO T-Display-S3 | `esp32s3` | 16 MB (Quad) | Octal |
 
-## Projects (1)
+## Projects (2)
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
+| [edge-agent](projects/edge-agent) | ESP-Claw Edge Agent | `lilygo/t-display-s3` | `9751e181-7bbe-4375-8503-5376f27a37de` |
 | [lvgl-music-demo](projects/lvgl-music-demo) | T-Display LVGL Music Demo | `lilygo/t-display` | `eb8458a4-2743-40bd-a471-88ccc37ee3db` |
 
 ## Local Validation & Build
