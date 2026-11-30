@@ -1,5 +1,5 @@
 diff --git a/application/edge_agent/CMakeLists.txt b/application/edge_agent/CMakeLists.txt
-index 4227a2b..c7f3486 100644
+index 4227a2b..47679bd 100644
 --- a/application/edge_agent/CMakeLists.txt
 +++ b/application/edge_agent/CMakeLists.txt
 @@ -1,10 +1,9 @@
@@ -8,7 +8,7 @@ index 4227a2b..c7f3486 100644
  include("${CMAKE_SOURCE_DIR}/tools/cmake/esp_idf_patch.cmake")
 -include("${CMAKE_SOURCE_DIR}/tools/cmake/flash_partition_defaults.cmake")
 -
-+list(APPEND EXTRA_COMPONENT_DIRS "$ENV{EH_AGENT_DIR}")
++list(APPEND EXTRA_COMPONENT_DIRS "${EH_AGENT_DIR}")
  include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 -project(edge_agent VERSION 0.1.0)
 +project(edge_agent)
@@ -38,14 +38,12 @@ index f87435a..151cb05 100644
  CONFIG_SPIRAM=y
  CONFIG_SPIRAM_MODE_OCT=y
 diff --git a/application/edge_agent/main/CMakeLists.txt b/application/edge_agent/main/CMakeLists.txt
-index 397aead..e43afdd 100644
+index 397aead..45312a5 100644
 --- a/application/edge_agent/main/CMakeLists.txt
 +++ b/application/edge_agent/main/CMakeLists.txt
-@@ -1,4 +1,11 @@
- idf_component_register(
+@@ -2,3 +2,9 @@ idf_component_register(
      SRC_DIRS "."
      INCLUDE_DIRS "."
-+    PRIV_REQUIRES eh_agent nvs_flash esp_driver_gpio
  )
 +
 +if(DEFINED EH_BOOT_KEY)

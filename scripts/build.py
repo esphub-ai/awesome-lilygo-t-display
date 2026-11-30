@@ -271,7 +271,7 @@ def prepare_upstream_project(
         check=True,
     )
     app = fetched_dir / "esp-claw" / "application" / "edge_agent"
-    env["EH_AGENT_DIR"] = str(fetched_dir / "eh_agent")
+    eh_agent_dir = fetched_dir / "eh_agent"
 
     frontend = app / "components" / "http_server" / "frontend_source"
     pnpm = ["npm", "exec", "--yes", "--package=pnpm@10.30.3", "--", "pnpm"]
@@ -305,6 +305,7 @@ def prepare_upstream_project(
     defaults = ";".join(str(path) for path in (app / "sdkconfig.defaults", board_defaults, esphub_defaults))
     return app, [
         f"-DSDKCONFIG_DEFAULTS={defaults}",
+        f"-DEH_AGENT_DIR={eh_agent_dir}",
         f"-DEH_BOOT_KEY_SOURCE={COMMON_APP / 'main' / 'boot_key.c'}",
     ]
 
