@@ -9,12 +9,11 @@ EspHub projects and firmware examples for LILYGO T-Display series.
 | `lilygo/t-display` | LILYGO T-Display | `esp32` | 4 MB (Quad) | None |
 | `lilygo/t-display-s3` | LILYGO T-Display-S3 | `esp32s3` | 16 MB (Quad) | Octal |
 
-## Projects (0)
-
-No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
+## Projects (1)
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
+| [lvgl-music-demo](projects/lvgl-music-demo) | T-Display LVGL Music Demo | `lilygo/t-display` | `eb8458a4-2743-40bd-a471-88ccc37ee3db` |
 
 ## Local Validation & Build
 

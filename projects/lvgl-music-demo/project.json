@@ -1,0 +1,24 @@
+{
+  "id": "eb8458a4-2743-40bd-a471-88ccc37ee3db",
+  "name": "T-Display LVGL Music Demo",
+  "description": "LILYGO’s official native ESP-IDF display demo for the T-Display, running the LVGL 8.3.11 music player UI. The demo illustrates LVGL rendering and animations with built-in artwork.",
+  "boards": [
+    "lilygo/t-display"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/LilyGo-Display-IDF/tree/b1a1cc54994bf1b417e3bb30c437bbe1036bff7f",
+  "tags": [
+    "display",
+    "lvgl",
+    "demo"
+  ],
+  "author_id": "lilygo",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/intro.png"
+    }
+  ]
+}
