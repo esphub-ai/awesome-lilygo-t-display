@@ -278,8 +278,11 @@ def prepare_upstream_project(
     subprocess.run([*pnpm, "install", "--frozen-lockfile"], cwd=frontend, check=True)
     subprocess.run([*pnpm, "run", "build"], cwd=frontend, check=True)
 
+    # The older component manager bundled in the IDF image fails to reconcile
+    # ESP-Claw's nested Kconfig-gated dependencies on a clean configuration.
     subprocess.run(
-        [sys.executable, "-m", "pip", "install", "--quiet", "esp-bmgr-assist==0.8.4"],
+        [sys.executable, "-m", "pip", "install", "--quiet",
+         "idf-component-manager==2.5.2", "esp-bmgr-assist==0.8.4"],
         check=True,
     )
     subprocess.run(

@@ -4,7 +4,7 @@ index 4227a2b..c7f3486 100644
 +++ b/application/edge_agent/CMakeLists.txt
 @@ -1,10 +1,9 @@
  cmake_minimum_required(VERSION 3.16)
- 
+
  include("${CMAKE_SOURCE_DIR}/tools/cmake/esp_idf_patch.cmake")
 -include("${CMAKE_SOURCE_DIR}/tools/cmake/flash_partition_defaults.cmake")
 -
@@ -12,7 +12,7 @@ index 4227a2b..c7f3486 100644
  include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 -project(edge_agent VERSION 0.1.0)
 +project(edge_agent)
- 
+
  set(EDGE_AGENT_FATFS_IMAGE_ROOT "${CMAKE_SOURCE_DIR}/fatfs_image")
  set(EDGE_AGENT_FATFS_SOURCE_ROOT "${EDGE_AGENT_FATFS_IMAGE_ROOT}/storage")
 diff --git a/application/edge_agent/boards/lilygo/lilygo_t_display_s3/sdkconfig.defaults.board b/application/edge_agent/boards/lilygo/lilygo_t_display_s3/sdkconfig.defaults.board
@@ -20,16 +20,16 @@ index f87435a..151cb05 100644
 --- a/application/edge_agent/boards/lilygo/lilygo_t_display_s3/sdkconfig.defaults.board
 +++ b/application/edge_agent/boards/lilygo/lilygo_t_display_s3/sdkconfig.defaults.board
 @@ -4,15 +4,11 @@
- 
+
  CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
- 
+
 -# Flash: 16 MB, QIO 80 MHz
 -CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
 +# Flash: 16 MB, DIO 80 MHz (EspHub Bootloader)
 +CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
  CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
  CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
- 
+
 -# Use the 16 MB partition table
 -CONFIG_PARTITION_TABLE_CUSTOM=y
 -CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_16MB.csv"
@@ -77,11 +77,11 @@ index d2882ba..15787c7 100644
 +            ESP_LOGW(TAG, "EspHub Wi-Fi sync failed: %s", esp_err_to_name(eh_err));
 +        }
 +    }
- 
+
      claw_config = calloc(1, sizeof(*claw_config));
      if (!claw_config) {
 @@ -254,12 +263,37 @@ static esp_err_t main_wechat_login_mark_persisted(void)
- 
+
  static esp_err_t init_nvs(void)
  {
 -    esp_err_t err = nvs_flash_init();
@@ -121,7 +121,7 @@ index d2882ba..15787c7 100644
 +    }
 +    memset(nets, 0, sizeof(nets));
  }
- 
+
  static esp_err_t init_timezone(const char *timezone)
 @@ -406,8 +440,10 @@ void app_main(void)
      ESP_LOGI(TAG, "Edge Agent version: %s", edge_agent_get_version());
@@ -154,7 +154,7 @@ index 5812ade..c8440e4 100644
 @@ -405,8 +405,14 @@ esp_err_t wifi_manager_init(void)
      s_wifi_event_group = xEventGroupCreate();
      if (!s_wifi_event_group) return ESP_ERR_NO_MEM;
- 
+
 -    ESP_ERROR_CHECK(esp_netif_init());
 -    ESP_ERROR_CHECK(esp_event_loop_create_default());
 +    esp_err_t netif_err = esp_netif_init();
