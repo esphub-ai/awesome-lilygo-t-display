@@ -25,3 +25,14 @@ FetchContent_GetProperties(eh_agent)
 if(NOT eh_agent_POPULATED)
     FetchContent_Populate(eh_agent)
 endif()
+
+# ESP-Claw's Lua API needs MQTT 1.1.0. Its local component replaces the
+# IDF 5.x bundled mqtt component so ESP-Claw and eh_agent use the same ABI.
+FetchContent_Declare(esp_mqtt
+    URL https://codeload.github.com/espressif/esp-mqtt/tar.gz/1a1e5788a5cf57a0f44a3c6c061407f6c9be1026
+    URL_HASH SHA256=22c3c6884fb20963e5db6f56b043e1448a61a85c06c67950406a3766af80aa1f
+    SOURCE_DIR "${CMAKE_BINARY_DIR}/mqtt")
+FetchContent_GetProperties(esp_mqtt)
+if(NOT esp_mqtt_POPULATED)
+    FetchContent_Populate(esp_mqtt)
+endif()

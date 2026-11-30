@@ -306,6 +306,7 @@ def prepare_upstream_project(
     return app, [
         f"-DSDKCONFIG_DEFAULTS={defaults}",
         f"-DEH_AGENT_DIR={eh_agent_dir}",
+        f"-DEH_MQTT_DIR={fetched_dir / 'mqtt'}",
         f"-DEH_BOOT_KEY_SOURCE={COMMON_APP / 'main' / 'boot_key.c'}",
     ]
 
