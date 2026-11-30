@@ -27,20 +27,23 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     endforeach()
 
     set(app "${lilygo_display_upstream_SOURCE_DIR}/main")
-    set(st7735 "${lilygo_display_upstream_SOURCE_DIR}/components/esp_lcd_st7735")
     set(sensorlib "${lilygo_display_sensorlib_SOURCE_DIR}/src")
     set(xpowers "${lilygo_display_xpowerslib_SOURCE_DIR}/src")
 
-    # Same source sets as upstream main/CMakeLists.txt and the SensorLib, XPowersLib and
-    # esp_lcd_st7735 components. Board-specific code is guarded by the board symbol.
-    file(GLOB app_sources "${app}/*.c" "${app}/*.cpp")
+    # Build the shared entrypoint and the ESP32 board's ST7789 path. The upstream
+    # RGB-panel translation unit includes an RGB header unavailable on ESP32.
+    set(app_sources
+        "${app}/main.cpp"
+        "${app}/i2c_driver.c"
+        "${app}/power_driver.cpp"
+        "${app}/touch_driver.cpp"
+        "${app}/display_esp32.c")
     file(GLOB sensorlib_sources "${sensorlib}/*.cpp" "${sensorlib}/touch/*.cpp" "${sensorlib}/platform/*.cpp")
     file(GLOB xpowers_sources "${xpowers}/*.cpp")
-    set(sources ${app_sources} "${st7735}/esp_lcd_st7735.c" ${sensorlib_sources} ${xpowers_sources})
+    set(sources ${app_sources} ${sensorlib_sources} ${xpowers_sources})
 
     set(includes
         "${app}"
-        "${st7735}/include"
         "${sensorlib}" "${sensorlib}/REG" "${sensorlib}/touch" "${sensorlib}/platform"
         "${xpowers}" "${xpowers}/REG")
 endif()
