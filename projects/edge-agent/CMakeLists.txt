@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(FetchEspClaw NONE)
 
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
 find_package(Git REQUIRED)
 include(FetchContent)
 FetchContent_Declare(esp_claw

@@ -54,7 +54,7 @@ index 397aead..e43afdd 100644
 +    target_link_options(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=app_main")
 +endif()
 diff --git a/application/edge_agent/main/main.c b/application/edge_agent/main/main.c
-index d2882ba..b465124 100644
+index d2882ba..15787c7 100644
 --- a/application/edge_agent/main/main.c
 +++ b/application/edge_agent/main/main.c
 @@ -3,6 +3,7 @@
@@ -69,7 +69,7 @@ index d2882ba..b465124 100644
      if (err != ESP_OK) {
          return err;
      }
-+    // EspHub: share a network saved in the provisioning portal with the EspHub Bootloader.
++    // Share networks saved in the upstream portal with the EspHub Bootloader.
 +    if (config->wifi_ssid[0] != '\0') {
 +        esp_err_t eh_err = eh_wifi_add(config->wifi_ssid,
 +                                       config->wifi_password[0] ? config->wifi_password : NULL, false);
@@ -80,7 +80,7 @@ index d2882ba..b465124 100644
  
      claw_config = calloc(1, sizeof(*claw_config));
      if (!claw_config) {
-@@ -254,12 +263,24 @@ static esp_err_t main_wechat_login_mark_persisted(void)
+@@ -254,12 +263,37 @@ static esp_err_t main_wechat_login_mark_persisted(void)
  
  static esp_err_t init_nvs(void)
  {
@@ -92,25 +92,38 @@ index d2882ba..b465124 100644
 +    return nvs_flash_init();
 +}
 +
-+// EspHub: the firmware owns Wi-Fi. Seed its single station network from the networks saved by
-+// EspHub (USB setup, hotspot, wifi_add) when none is configured yet.
++// The upstream portal stores one station network. Import the newest supported
++// entry only when it has no network of its own.
 +static void seed_wifi_from_esphub(app_config_t *config)
 +{
-+    if (config == NULL || config->wifi_ssid[0] != '\0') {
++    if (config->wifi_ssid[0] != '\0') {
 +        return;
      }
 -    return err;
-+    eh_wifi_config_t net = {0};
-+    if (eh_wifi_list(&net, 1) > 0 && net.ssid[0] != '\0') {
-+        strlcpy(config->wifi_ssid, net.ssid, sizeof(config->wifi_ssid));
-+        strlcpy(config->wifi_password, net.password, sizeof(config->wifi_password));
-+        ESP_LOGI(TAG, "Seeded Wi-Fi SSID from EspHub: %s", config->wifi_ssid);
++    eh_wifi_config_t nets[EH_WIFI_MAX] = {0};
++    int count = eh_wifi_list(nets, EH_WIFI_MAX);
++    for (int i = 0; i < count && i < EH_WIFI_MAX; ++i) {
++        if (!nets[i].ssid[0]) {
++            continue;
++        }
++        strlcpy(config->wifi_ssid, nets[i].ssid, sizeof(config->wifi_ssid));
++        strlcpy(config->wifi_password, nets[i].password, sizeof(config->wifi_password));
++        if (app_config_validate_wifi(config, NULL) != ESP_OK) {
++            config->wifi_ssid[0] = '\0';
++            config->wifi_password[0] = '\0';
++            continue;
++        }
++        esp_err_t err = app_config_save(config);
++        if (err != ESP_OK) {
++            ESP_LOGW(TAG, "Could not persist the EspHub Wi-Fi network: %s", esp_err_to_name(err));
++        }
++        break;
 +    }
-+    memset(&net, 0, sizeof(net));
++    memset(nets, 0, sizeof(nets));
  }
  
  static esp_err_t init_timezone(const char *timezone)
-@@ -406,8 +427,10 @@ void app_main(void)
+@@ -406,8 +440,10 @@ void app_main(void)
      ESP_LOGI(TAG, "Edge Agent version: %s", edge_agent_get_version());
      ESP_ERROR_CHECK(app_allocate_runtime_state());
      ESP_ERROR_CHECK(init_nvs());
