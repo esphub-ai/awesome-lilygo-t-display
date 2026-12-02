@@ -1,14 +1,27 @@
 {
   "id": "9751e181-7bbe-4375-8503-5376f27a37de",
   "name": "ESP-Claw Edge Agent",
-  "description": "EspHub port of espressif/esp-claw (commit 50072775) for LILYGO T-Display-S3. Espressif’s native ESP-IDF Edge Agent for LILYGO T-Display-S3. Its board display shows the clock and Wi-Fi status. The local web interface configures the agent and connects to language model providers.",
-  "boards": ["lilygo/t-display-s3"],
+  "description": "EspHub port of espressif/esp-claw (commit 50072775) for LILYGO T-Display-S3 and Seeed Studio XIAO ESP32-S3 Sense. Espressif's native ESP-IDF Edge Agent with board-matched display or camera peripherals and a local web interface to configure the agent and connect to language model providers.",
+  "boards": [
+    "lilygo/t-display-s3"
+  ],
   "images": [
-    { "file": "images/home.png", "is_cover": true },
-    { "file": "images/launcher.png" },
-    { "file": "images/tasks.png" }
+    {
+      "file": "images/home.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/launcher.png"
+    },
+    {
+      "file": "images/tasks.png"
+    }
   ],
   "upstream": "https://github.com/espressif/esp-claw/tree/50072775cfa20d7ce25a9b27591d9d7c8b9dbab5/application/edge_agent",
-  "tags": ["ai", "display", "lvgl"],
+  "tags": [
+    "ai",
+    "display",
+    "lvgl"
+  ],
   "author_id": "espressif"
 }
