@@ -2,6 +2,15 @@
 
 EspHub projects and firmware examples for LILYGO T-Display series.
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [LILYGO T-Display-S3](https://esphub.ai/boards/lilygo/t-display-s3) · [LILYGO T-Display](https://esphub.ai/boards/lilygo/t-display) · [LILYGO TTGO T8 ESP32-S2](https://esphub.ai/boards/lilygo/ttgo-t8-s2)
+- **Project pages:** [ESP-Claw Edge Agent](https://esphub.ai/projects/esp-claw-edge-agent) · [LILYGO LVGL Music Demo](https://esphub.ai/projects/lilygo-lvgl-music-demo) · [T8 ESP32-S2 LED Web](https://esphub.ai/projects/t8-esp32-s2-led-web)
+- **Compare:** [ESP32-S3 boards with display](https://esphub.ai/boards/best/esp32-s3-display)
+- **Browse:** [All LILYGO boards](https://esphub.ai/boards/lilygo) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 | Board ID | Model | SoC | Flash | PSRAM |
