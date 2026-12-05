@@ -1,0 +1,29 @@
+{
+  "id": "2c01ea0a-67ce-4ef9-96b9-26fc3ec43c8f",
+  "name": "T8 ESP32-S2 LED Web",
+  "description": "Turn the 1.14\" screen of a LILYGO TTGO T8 ESP32-S2 into a light you control from the BOOT button, a web page or EspHub. The board has no programmable LED, so the screen shows a large color disc dimmed by the brightness setting, next to the effect, a brightness bar and the web address. Click BOOT for the next effect (Rainbow, Breathe, Solid, Blink, Candle, Off) and hold it for the next color. The web page sets the effect, color and brightness on the LAN at http://<device-ip>/ or from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel, signed in with the EspHub account that owns the board. EspHub messages (devices_send) and the led console command do the same. Settings survive a restart. Wi-Fi uses the networks saved in EspHub.",
+  "boards": [
+    "lilygo/ttgo-t8-s2"
+  ],
+  "tags": [
+    "display",
+    "lvgl",
+    "interactive"
+  ],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/web.png"
+    },
+    {
+      "file": "images/rainbow.png"
+    },
+    {
+      "file": "images/candle.png"
+    }
+  ]
+}

@@ -53,6 +53,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const expectedSlugs = [
     "edge-agent",
     "lvgl-music-demo",
+    "t8-s2-led-web",
   ];
   assert.deepEqual(
     projects.map((p) => p.slug),
