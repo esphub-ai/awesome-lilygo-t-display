@@ -346,6 +346,10 @@ def build_project(
         os.environ,
         IDF_TARGET=board["soc"],
         EH_PROJECT_DIR=str(project_dir.resolve()),
+        # The per-chip Xtensa compiler wrappers (esp32s2, esp32s3) hash the same in
+        # sccache, and sources that preprocess identically for both chips would
+        # otherwise share cache entries and link the other chip's code.
+        SCCACHE_C_CUSTOM_CACHE_BUSTER=board["soc"],
     )
     using_upstream = (project_dir / "esphub.patch").is_file() and (project_dir / "CMakeLists.txt").is_file()
     upstream_options = []
