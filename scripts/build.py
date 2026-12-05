@@ -47,6 +47,12 @@ BOARDS = {
         "flash_mb": 16,
         "flash_bus": "quad",
         "psram": "octal"
+    },
+    "lilygo/ttgo-t8-s2": {
+        "soc": "esp32s2",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
     }
 }
 
